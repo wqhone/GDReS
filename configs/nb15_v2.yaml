@@ -1,0 +1,42 @@
+dataset: NF-UNSW-NB15-v2
+input_dim: 41
+
+data:
+  chunk_rows: 100000
+  timestamp_column: null
+
+model:
+  alpha: 8.0
+  effective_count: 64
+  edge_dim: 72
+  edge_dropout: 0.75
+  hidden_dim: 48
+  heads: 4
+  layers: 1
+  feedforward_dim: 256
+  dropout: 0.0
+  window_size: 512
+
+training:
+  learning_rate: 1.1e-05
+  encoder_weight_decay: 0.6
+  transformer_weight_decay: 0.04573136485742748
+  batch_windows: 16
+  evaluation_windows: 64
+  max_epochs: 100
+  patience: 20
+  gradient_clip: 5.0
+
+density:
+  condition_dim: 64
+  blocks: 6
+  hidden_dim: 256
+  scale_clamp: 2.0
+  learning_rate: 0.0001
+  weight_decay: 1.0e-05
+  batch_size: 4096
+  max_epochs: 50
+  patience: 10
+  gradient_clip: 5.0
+
+device: auto

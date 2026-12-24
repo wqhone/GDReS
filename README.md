@@ -40,10 +40,8 @@ and 16 windows of 512 flows per reconstruction training batch.
 
 ## Usage
 
-The main experiments use five seeds per dataset **(24, 25, 26, 27, 28)**.
-Each seed controls both the class-stratified 80/10/10 split and model initialization.
-Training uses only normal flows. Within each partition, v2 uses a fixed seeded order
-and v3 uses flow start times.
+The random seed controls both the class-stratified 80/10/10 split and model initialization.
+Within each partition, v2 uses a fixed seeded order and v3 uses flow start times.
 
 Prepare NF-UNSW-NB15-v2 with seed 24.
 
@@ -55,7 +53,18 @@ python preprocess.py \
   --output processed/nb15_v2_seed24
 ```
 
-Train the model and evaluate it on the test set. Training inherits the preprocessing seed.
+After preprocessing, the generated `metadata.json` records the dataset name, random seed, input features, and partition sizes. The partition sizes can be checked against Table 3 of the paper.
+
+The raw flow counts are from Table 2. Only benign flows are retained in the training partition. The validation and test partitions retain both benign and attack flows.
+
+| Dataset | Raw flows | Benign training flows | Validation flows | Test flows |
+| --- | ---: | ---: | ---: | ---: |
+| NF-UNSW-NB15-v2 | 2,390,275 | 1,836,178 | 239,027 | 239,028 |
+| NF-UNSW-NB15-v3 | 2,365,424 | 1,790,185 | 236,543 | 236,542 |
+| NF-CSE-CIC-IDS2018-v2 | 18,893,708 | 13,308,454 | 1,889,372 | 1,889,369 |
+| NF-CSE-CIC-IDS2018-v3 | 20,115,529 | 14,011,701 | 2,011,553 | 2,011,553 |
+
+Training inherits the preprocessing seed.
 
 ```bash
 python train.py \
@@ -64,10 +73,7 @@ python train.py \
   --output results/nb15_v2_seed24
 ```
 
-Repeat these two commands for each dataset and seed, choosing a separate
-processed data directory and result directory for each run.
-
-To evaluate a saved model again, use the corresponding processed data.
+Training automatically evaluates the final model and saves the test metrics in `metrics.json`. The following command independently re-evaluates a saved checkpoint. Use the corresponding preprocessed data.
 
 ```bash
 python evaluate.py \
@@ -76,10 +82,33 @@ python evaluate.py \
   --output results/nb15_v2_seed24/test_metrics.json
 ```
 
-For the GDReS rows in Tables 6–9, report the mean and sample standard deviation
-of each test metric across the five seeds, using one `metrics.json` per run.
-PR-AUC denotes non-interpolated average precision (`average_precision_score`).
-Express FPR as a percentage.
+## Reproducing the main results
+
+The main experiments cover four NetFlow datasets, each evaluated with five fixed random seeds (24, 25, 26, 27, and 28). Run preprocessing and training separately for each dataset–seed combination using the corresponding YAML configuration.
+
+Each training run produces a model checkpoint (`model.pt`) and a test result file (`metrics.json`). The GDReS results in Tables 6–9 are obtained by computing the mean and sample standard deviation of each test metric across the five runs.
+
+PR-AUC denotes non-interpolated average precision computed using scikit-learn’s `average_precision_score`. FPR is converted to a percentage for reporting.
+
+Use the YAML filename without its extension as the dataset identifier. Save each run under `results/<dataset>_seed<seed>/`, for example, `results/nb15_v2_seed24/`.
+
+Summarize one dataset:
+
+```bash
+python summarize_results.py --results results --dataset nb15_v2
+```
+
+Summarize all four datasets:
+
+```bash
+python summarize_results.py --results results
+```
+
+Export the summary as CSV:
+
+```bash
+python summarize_results.py --results results > gdres_summary.csv
+```
 
 ## Citation
 

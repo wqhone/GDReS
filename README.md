@@ -61,17 +61,13 @@ python evaluate.py \
   --output results/nb15_v2_seed24/test_metrics.json
 ```
 
-## Reproducing the main results
+## Main experiments
 
-For each of the four datasets, repeat preprocessing and training with seeds 24, 25, 26, 27, and 28. Use separate directories for each run, following the example above. Save training outputs in `results/<dataset>_seed<seed>/`, where `<dataset>` is the YAML filename without its extension.
+For each of the four datasets, use the corresponding YAML configuration and run the preprocessing and training commands above once for each seed (24, 25, 26, 27, and 28). Use separate output directories for each run.
 
-To reproduce the GDReS entries in Tables 6–9, the script reads the five `metrics.json` files per dataset and reports the mean and sample standard deviation of each test metric. PR-AUC is non-interpolated average precision computed with scikit-learn's `average_precision_score`. FPR is reported as a percentage.
+The GDReS entries in Tables 6–9 of the paper report the mean and sample standard deviation of each test metric across these five runs per dataset. These statistics are computed from the unrounded values in the `test` field of each run’s `metrics.json` file.
 
-After completing all five runs for one dataset, summarize its results as CSV. Omit `--dataset nb15_v2` to summarize all four datasets after all 20 runs are complete.
-
-```bash
-python summarize_results.py --results results --dataset nb15_v2
-```
+PR-AUC denotes non-interpolated average precision computed using scikit-learn's `average_precision_score`. FPR is reported as a percentage.
 
 ## Citation
 

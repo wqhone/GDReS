@@ -61,7 +61,7 @@ python evaluate.py \
   --output results/nb15_v2_seed24/test_metrics.json
 ```
 
-## Main experiments
+## Experimental protocol
 
 For each of the four datasets, use the corresponding YAML configuration and run the preprocessing and training commands above once for each seed (24, 25, 26, 27, and 28). Use separate output directories for each run.
 

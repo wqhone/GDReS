@@ -67,7 +67,7 @@ For each of the four datasets, use the corresponding YAML configuration and run 
 
 The GDReS entries in Tables 6–9 of the paper report the mean and sample standard deviation of each test metric across these five runs per dataset. These statistics are computed from the unrounded values in the `test` field of each run’s `metrics.json` file.
 
-PR-AUC denotes non-interpolated average precision computed using scikit-learn's `average_precision_score`. FPR is reported as a percentage.
+PR-AUC denotes non-interpolated average precision computed using scikit-learn's `average_precision_score`. 
 
 ## Citation
 
